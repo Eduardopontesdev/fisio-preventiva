@@ -1,0 +1,1447 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FisioPrev Study — Revisão Fisioterapia Preventiva</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+            clinical: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Estilos essenciais para animação 3D dos Flashcards e suavidade geral */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+
+    .transform-style-3d {
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .backface-hidden {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+
+    /* Barra de rolagem discreta para navegação em telas menores */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.3s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-800 selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- Cabeçalho Fixo Mobile-First -->
+  <header class="sticky top-0 z-30 bg-gradient-to-r from-emerald-700 via-teal-700 to-sky-700 text-white shadow-md">
+    <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center shrink-0 shadow-inner">
+          <!-- Ícone SVG Saúde / Fisioterapia -->
+          <svg class="w-6 h-6 text-emerald-100" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 12v3m9-9h-3M6 12H3" opacity="0.45" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-extrabold tracking-tight leading-tight">FisioPrev Study</h1>
+          <p class="text-xs text-emerald-100/90 font-medium">Revisão de Prova • Fisioterapia Preventiva</p>
+        </div>
+      </div>
+
+      <!-- Indicador rápido de desempenho geral -->
+      <div class="flex items-center gap-2 bg-black/20 px-3 py-1.5 rounded-xl border border-white/15 text-xs font-semibold">
+        <span class="w-2 h-2 rounded-full bg-emerald-300 animate-pulse"></span>
+        <span id="global-mastery-badge">0% Dominado</span>
+      </div>
+    </div>
+
+    <!-- Barra de Navegação por Abas (Responsiva e tátil) -->
+    <nav class="bg-white/95 backdrop-blur-md border-b border-slate-200 text-slate-600">
+      <div class="max-w-4xl mx-auto px-2 sm:px-4 flex overflow-x-auto no-scrollbar gap-1 sm:gap-2 py-1.5" role="tablist">
+        <button onclick="switchTab('quiz')" id="tab-btn-quiz" role="tab"
+          class="tab-btn flex-1 min-w-[105px] flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-emerald-600 text-white shadow-sm">
+          <span>📝</span>
+          <span>Quiz de Prova</span>
+        </button>
+
+        <button onclick="switchTab('flashcards')" id="tab-btn-flashcards" role="tab"
+          class="tab-btn flex-1 min-w-[105px] flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold hover:bg-slate-100 transition-all">
+          <span>🗂️</span>
+          <span>Flashcards</span>
+        </button>
+
+        <button onclick="switchTab('guia')" id="tab-btn-guia" role="tab"
+          class="tab-btn flex-1 min-w-[105px] flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold hover:bg-slate-100 transition-all">
+          <span>📘</span>
+          <span>Guia Rápido</span>
+        </button>
+
+        <button onclick="switchTab('desafio')" id="tab-btn-desafio" role="tab"
+          class="tab-btn flex-1 min-w-[110px] flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold hover:bg-slate-100 transition-all">
+          <span>⚡</span>
+          <span>Desafio Rápido</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Container Principal -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-5 sm:py-7">
+
+    <!-- =====================================================================
+         ABA 1: QUIZ DE PROVA (20 QUESTÕES EMBARALHADAS COM BLOQUEIO IMEDIATO)
+    ====================================================================== -->
+    <section id="view-quiz" class="tab-view animate-fade-up">
+      <!-- Painel Superior de Placar e Progresso -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 mb-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-lg mb-1">
+              Simulado Oficial • 20 Questões
+            </span>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">
+              Questão <span id="quiz-current-num" class="text-emerald-600">1</span> de <span id="quiz-total-num">20</span>
+            </h2>
+          </div>
+
+          <div class="flex items-center gap-2 sm:gap-3">
+            <div class="bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl text-center">
+              <p class="text-[10px] font-bold uppercase text-emerald-700">Acertos</p>
+              <p id="quiz-score-correct" class="text-sm sm:text-base font-extrabold text-emerald-700">0</p>
+            </div>
+            <div class="bg-rose-50 border border-rose-200 px-3 py-1.5 rounded-xl text-center">
+              <p class="text-[10px] font-bold uppercase text-rose-700">Erros</p>
+              <p id="quiz-score-wrong" class="text-sm sm:text-base font-extrabold text-rose-700">0</p>
+            </div>
+            <button onclick="resetQuiz()" title="Reiniciar e embaralhar questões"
+              class="p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 transition-all border border-slate-200"
+              aria-label="Reiniciar Quiz">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Barra de Progresso -->
+        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-sky-500 rounded-full transition-all duration-300" style="width: 5%"></div>
+        </div>
+      </div>
+
+      <!-- Cartão da Questão -->
+      <div id="quiz-card-container" class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200/80">
+        <div class="mb-3">
+          <span id="quiz-topic-tag" class="inline-flex items-center gap-1.5 text-xs font-semibold text-sky-700 bg-sky-50 border border-sky-200 px-3 py-1 rounded-full">
+            Histórico e Marcos Legais do SUS
+          </span>
+        </div>
+
+        <p id="quiz-question-text" class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed mb-6">
+          Carregando questão...
+        </p>
+
+        <!-- Lista de Alternativas -->
+        <div id="quiz-options-list" class="space-y-3">
+          <!-- Renderizado via JS -->
+        </div>
+
+        <!-- Caixa de Feedback e Explicação -->
+        <div id="quiz-feedback-box" class="hidden mt-6 p-4 sm:p-5 rounded-2xl border transition-all animate-fade-up">
+          <div class="flex items-start gap-3">
+            <div id="quiz-feedback-icon" class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 font-bold text-base"></div>
+            <div class="flex-1">
+              <h4 id="quiz-feedback-title" class="font-extrabold text-sm sm:text-base mb-1"></h4>
+              <p id="quiz-feedback-explanation" class="text-xs sm:text-sm leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botão Próxima Questão -->
+        <div class="mt-6 flex justify-end">
+          <button id="quiz-next-btn" onclick="nextQuestion()" disabled
+            class="w-full sm:w-auto px-6 py-3.5 rounded-xl font-bold text-sm text-white bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-400 disabled:cursor-not-allowed transition-all shadow-sm flex items-center justify-center gap-2">
+            <span id="quiz-next-btn-text">Próxima Questão</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tela Final do Quiz (Oculta até terminar as 20 questões) -->
+      <div id="quiz-result-screen" class="hidden bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 text-center animate-fade-up">
+        <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-3xl shadow-inner">
+          🎓
+        </div>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mb-2">Simulado Concluído!</h2>
+        <p id="quiz-result-subtitle" class="text-sm text-slate-600 max-w-md mx-auto mb-6">
+          Confira seu desempenho nos conteúdos de Fisioterapia Preventiva.
+        </p>
+
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-6">
+          <div class="bg-slate-50 border border-slate-200 p-3.5 rounded-2xl">
+            <p class="text-xs font-semibold text-slate-500">Aproveitamento</p>
+            <p id="quiz-final-percent" class="text-xl sm:text-2xl font-extrabold text-sky-700 mt-1">0%</p>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 p-3.5 rounded-2xl">
+            <p class="text-xs font-semibold text-emerald-700">Acertos</p>
+            <p id="quiz-final-correct" class="text-xl sm:text-2xl font-extrabold text-emerald-700 mt-1">0</p>
+          </div>
+          <div class="bg-rose-50 border border-rose-200 p-3.5 rounded-2xl">
+            <p class="text-xs font-semibold text-rose-700">Erros</p>
+            <p id="quiz-final-wrong" class="text-xl sm:text-2xl font-extrabold text-rose-700 mt-1">0</p>
+          </div>
+        </div>
+
+        <!-- Revisão dos tópicos errados -->
+        <div id="quiz-missed-topics-box" class="hidden text-left max-w-lg mx-auto mb-6 bg-amber-50 border border-amber-200 rounded-2xl p-4">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-amber-800 mb-2">📌 Pontos para revisar antes da prova:</h3>
+          <ul id="quiz-missed-list" class="text-xs sm:text-sm text-amber-900 space-y-1.5 list-disc pl-4"></ul>
+        </div>
+
+        <button onclick="resetQuiz()"
+          class="w-full sm:w-auto px-8 py-3.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 shadow-md active:scale-95 transition-all">
+          🔄 Refazer Simulado (Embaralhar Tudo)
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ABA 2: FLASHCARDS INTERATIVOS 3D
+    ====================================================================== -->
+    <section id="view-flashcards" class="tab-view hidden animate-fade-up">
+      <!-- Filtro por Tema e Progresso -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 mb-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Flashcards de Memorização Ativa</h2>
+            <p class="text-xs text-slate-500">Toque no cartão para virar e marque o que você já domina.</p>
+          </div>
+          <div class="flex items-center gap-2 text-xs font-bold">
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200">
+              ✅ Dominados: <span id="fc-mastered-count">0</span>/<span id="fc-total-count">0</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Filtros horizontais -->
+        <div class="flex overflow-x-auto no-scrollbar gap-2 pb-1" id="fc-filter-bar">
+          <!-- Gerado via JS -->
+        </div>
+      </div>
+
+      <!-- Área do Cartão 3D -->
+      <div class="max-w-xl mx-auto">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-2 px-1">
+          <span id="fc-counter-label">Cartão 1 de 18</span>
+          <span id="fc-status-pill" class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700">Para revisar</span>
+        </div>
+
+        <div onclick="flipFlashcard()" class="perspective-1000 cursor-pointer select-none h-[290px] sm:h-[320px] w-full mb-5">
+          <div id="fc-inner" class="relative w-full h-full transform-style-3d">
+            <!-- FRENTE DO CARTÃO -->
+            <div class="absolute inset-0 backface-hidden bg-white rounded-3xl p-6 sm:p-8 shadow-md border-2 border-emerald-100 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span id="fc-front-category" class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">
+                  Categoria
+                </span>
+                <span class="text-xs font-semibold text-slate-400 flex items-center gap-1">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12c0-1.232-.046-2.453-.138-3.662a4.006 4.006 0 00-3.7-3.7 48.678 48.678 0 00-7.324 0 4.006 4.006 0 00-3.7 3.7c-.017.22-.032.441-.046.662M19.5 12l3-3m-3 3l-3-3m-12 3c0 1.232.046 2.453.138 3.662a4.006 4.006 0 003.7 3.7 48.656 48.656 0 007.324 0 4.006 4.006 0 003.7-3.7c.017-.22.032-.441.046-.662M4.5 12l3 3m-3-3l-3 3" />
+                  </svg>
+                  Toque para virar
+                </span>
+              </div>
+
+              <div class="my-auto text-center px-2">
+                <h3 id="fc-front-text" class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-snug">
+                  Pergunta / Conceito
+                </h3>
+              </div>
+
+              <div class="text-center">
+                <span class="inline-block text-[11px] font-semibold text-slate-400">Frente • Conceito-Chave</span>
+              </div>
+            </div>
+
+            <!-- VERSO DO CARTÃO -->
+            <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-emerald-700 to-teal-800 text-white rounded-3xl p-6 sm:p-8 shadow-lg border-2 border-emerald-500 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold uppercase tracking-wider bg-white/15 border border-white/25 px-3 py-1 rounded-full">
+                  Resposta do PDF
+                </span>
+                <span class="text-xs text-emerald-200 font-medium">Toque para voltar</span>
+              </div>
+
+              <div class="my-auto overflow-y-auto max-h-[185px] pr-1">
+                <p id="fc-back-text" class="text-sm sm:text-base font-medium leading-relaxed text-emerald-50">
+                  Explicação detalhada do conceito.
+                </p>
+              </div>
+
+              <div class="text-center">
+                <span class="inline-block text-[11px] font-semibold text-emerald-200/80">Verso • Definição Oficial</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botões de Avaliação (Dominei / Revisar) -->
+        <div class="grid grid-cols-2 gap-3 mb-4">
+          <button onclick="markFlashcard(false)"
+            class="py-3.5 px-4 rounded-2xl font-bold text-xs sm:text-sm bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 active:scale-95 transition-all flex items-center justify-center gap-2">
+            <span>🔁</span>
+            <span>Ainda Preciso Revisar</span>
+          </button>
+          <button onclick="markFlashcard(true)"
+            class="py-3.5 px-4 rounded-2xl font-bold text-xs sm:text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm active:scale-95 transition-all flex items-center justify-center gap-2">
+            <span>✅</span>
+            <span>Dominei Este Conceito</span>
+          </button>
+        </div>
+
+        <!-- Controles Anterior / Próximo / Embaralhar -->
+        <div class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-2xl border border-slate-200 shadow-sm">
+          <button onclick="prevFlashcard()"
+            class="flex-1 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm text-slate-700 hover:bg-slate-100 active:scale-95 transition-all">
+            ← Anterior
+          </button>
+          <button onclick="shuffleFlashcards()"
+            class="py-2.5 px-4 rounded-xl font-bold text-xs sm:text-sm text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200 active:scale-95 transition-all">
+            🔀 Embaralhar
+          </button>
+          <button onclick="nextFlashcard()"
+            class="flex-1 py-2.5 px-3 rounded-xl font-bold text-xs sm:text-sm text-slate-700 hover:bg-slate-100 active:scale-95 transition-all">
+            Próximo →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ABA 3: GUIA RÁPIDO (ACORDEÃO ESTRUTURADO DO PDF)
+    ====================================================================== -->
+    <section id="view-guia" class="tab-view hidden animate-fade-up">
+      <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Guia Rápido Pré-Prova</h2>
+          <p class="text-xs text-slate-500">Resumo direto dos 27 slides do material de Fisioterapia Preventiva.</p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="toggleAllAccordions(true)" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 transition-all">
+            Expandir Tudo
+          </button>
+          <button onclick="toggleAllAccordions(false)" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition-all">
+            Recolher Tudo
+          </button>
+        </div>
+      </div>
+
+      <!-- Lista de Acordeões -->
+      <div id="guia-accordion-list" class="space-y-3">
+        <!-- Gerado via JS -->
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         ABA 4: DESAFIO RELÂMPAGO / ASSOCIAÇÃO PRÁTICA
+    ====================================================================== -->
+    <section id="view-desafio" class="tab-view hidden animate-fade-up">
+      <div class="bg-white rounded-2xl p-5 sm:p-7 shadow-sm border border-slate-200/80">
+        <!-- Cabeçalho do Mini-Jogo -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
+          <div>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-sky-700 bg-sky-50 border border-sky-200 px-2.5 py-0.5 rounded-lg mb-1">
+              Treino de Classificação Rápida
+            </span>
+            <h2 class="text-base sm:text-lg font-extrabold text-slate-900">Onde cada exemplo se encaixa?</h2>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <div class="bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-xl text-center">
+              <p class="text-[10px] font-bold uppercase text-amber-700">Sequência</p>
+              <p id="challenge-streak" class="text-sm sm:text-base font-extrabold text-amber-700">0 🔥</p>
+            </div>
+            <div class="bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl text-center">
+              <p class="text-[10px] font-bold uppercase text-emerald-700">Pontos</p>
+              <p id="challenge-score" class="text-sm sm:text-base font-extrabold text-emerald-700">0</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seletor de Modo do Desafio -->
+        <div class="grid grid-cols-2 gap-2 mb-6 bg-slate-100 p-1.5 rounded-2xl">
+          <button onclick="setChallengeMode('prevencao')" id="mode-btn-prevencao"
+            class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-emerald-700 shadow-sm">
+            🛡️ Níveis de Prevenção
+          </button>
+          <button onclick="setChallengeMode('areas')" id="mode-btn-areas"
+            class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900">
+            🩺 Áreas & Atenção SUS
+          </button>
+        </div>
+
+        <!-- Cartão do Exemplo Prático a Classificar -->
+        <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl p-6 sm:p-8 text-center shadow-md mb-6 relative overflow-hidden">
+          <span class="inline-block text-[11px] font-bold uppercase tracking-widest text-emerald-300 mb-2">
+            Classifique a situação / ação abaixo:
+          </span>
+          <p id="challenge-prompt" class="text-lg sm:text-2xl font-extrabold leading-snug">
+            Vacinação e saneamento básico
+          </p>
+          <p id="challenge-hint" class="text-xs text-slate-300 mt-2">
+            Toque na categoria correta abaixo
+          </p>
+        </div>
+
+        <!-- Botões de Resposta (Categorias) -->
+        <div id="challenge-buttons-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <!-- Renderizado via JS -->
+        </div>
+
+        <!-- Feedback Instantâneo do Desafio -->
+        <div id="challenge-feedback" class="hidden mt-5 p-4 rounded-2xl border text-xs sm:text-sm font-medium animate-fade-up"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé Discreto -->
+  <footer class="py-5 px-4 text-center text-xs text-slate-400 border-t border-slate-200/70 bg-white mt-auto">
+    <p>Conteúdo 100% fiel ao material <strong class="text-slate-600">Revisão Fisioterapia Preventiva</strong> • Bons estudos!</p>
+  </footer>
+
+  <!-- =====================================================================
+       LÓGICA JAVASCRIPT (DADOS DO PDF + INTERATIVIDADE COMPLETA)
+  ====================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. BANCO DE DADOS DO QUIZ (20 QUESTÕES ESTRITAMENTE BASEADAS NO PDF)
+    // =========================================================================
+    const QUIZ_BANK = [
+      {
+        topic: "Histórico e Marcos Legais do SUS",
+        question: "Em qual evento histórico e ano foi aceita a proposta de um modelo de atenção organizado com participação comunitária, regionalização, integração público-privado e atenção primária como porta de entrada?",
+        options: [
+          "VIII Conferência Nacional de Saúde, em 1986",
+          "Promulgação da Lei nº 8.080, em 1990",
+          "VII Conferência Nacional de Saúde, em 1980",
+          "Criação das Redes de Atenção à Saúde, em 1988"
+        ],
+        correctIndex: 0,
+        explanation: "Somente em 1986, na VIII Conferência Nacional de Saúde, foi aceita a proposta de organização com participação comunitária, regionalização, integração público-privado e atenção primária como porta de entrada."
+      },
+      {
+        topic: "Histórico e Marcos Legais do SUS",
+        question: "Qual foi a determinação da proposta final da VIII Conferência Nacional de Saúde (1986) em relação ao papel da população?",
+        options: [
+          "Garantia da participação popular no processo de planejamento, implantação e avaliação do sistema de saúde",
+          "Restrição da participação popular apenas à fiscalização financeira dos hospitais terciários",
+          "Transferência integral da gestão do sistema para a iniciativa privada com controle estatal",
+          "Substituição da atenção primária por centros especializados de alta complexidade"
+        ],
+        correctIndex: 0,
+        explanation: "A proposta final da VIII Conferência determinava a saúde como direito, a universalização do acesso e a garantia da participação popular no planejamento, implantação e avaliação do sistema."
+      },
+      {
+        topic: "Histórico e Marcos Legais do SUS",
+        question: "De acordo com o material de revisão, qual marco histórico unificou a saúde e colocou todos os serviços preventivos, curativos e de reabilitação sob responsabilidade do setor saúde?",
+        options: [
+          "A promulgação da Constituição Federal em 1988",
+          "A realização da VIII Conferência Nacional de Saúde em 1986",
+          "A regulamentação das Redes de Atenção à Saúde (RAS)",
+          "A criação exclusiva dos serviços de ginástica laboral"
+        ],
+        correctIndex: 0,
+        explanation: "Apenas com a promulgação da Constituição em 1988 a saúde foi unificada, ficando todos os serviços preventivos, curativos e de reabilitação sob a responsabilidade do setor saúde."
+      },
+      {
+        topic: "Histórico e Marcos Legais do SUS",
+        question: "Qual legislação regulamentou o Sistema Único de Saúde (SUS) em 19 de setembro de 1990, dispondo sobre promoção, proteção, recuperação da saúde e organização dos serviços?",
+        options: [
+          "Lei nº 8.080",
+          "Lei nº 8.142",
+          "Decreto nº 7.508",
+          "Emenda Constitucional nº 29"
+        ],
+        correctIndex: 0,
+        explanation: "O SUS foi regulamentado pela Lei nº 8.080, de 19 de setembro de 1990, que dispõe sobre as condições para promoção, proteção e recuperação da saúde, além da organização e funcionamento dos serviços."
+      },
+      {
+        topic: "Princípios Éticos do SUS",
+        question: "Sobre os princípios do SUS, o conceito que estabelece que 'saúde é direito de todos e dever do Estado, independentemente da etnia, da religião e da condição socioeconômica' refere-se à:",
+        options: [
+          "Universalidade",
+          "Equidade",
+          "Integralidade",
+          "Regionalização"
+        ],
+        correctIndex: 0,
+        explanation: "A Universalidade garante que cada cidadão, independentemente de etnia, religião ou condição socioeconômica, tenha direito a utilizar os serviços do SUS."
+      },
+      {
+        topic: "Princípios Éticos do SUS",
+        question: "Qual princípio ético do SUS é baseado na justiça social ('dar mais a quem pode menos'), assegurando que cada pessoa seja tratada conforme sua necessidade?",
+        options: [
+          "Equidade",
+          "Universalidade",
+          "Integralidade",
+          "Hierarquização"
+        ],
+        correctIndex: 0,
+        explanation: "A Equidade baseia-se na justiça social: como nem todos têm as mesmas condições para acessar o direito à saúde, o Estado deve tratar cada um conforme sua necessidade."
+      },
+      {
+        topic: "Princípios Éticos do SUS",
+        question: "O princípio da Integralidade no SUS determina que a assistência deve:",
+        options: [
+          "Atender todas as necessidades da população, atuando na prevenção, cura, reabilitação e sobre os determinantes de saúde",
+          "Focar exclusivamente no tratamento curativo hospitalar de casos agudos e graves",
+          "Oferecer atendimento apenas aos cidadãos que contribuem diretamente com a previdência",
+          "Priorizar exames sofisticados em detrimento das ações de promoção da saúde"
+        ],
+        correctIndex: 0,
+        explanation: "A Integralidade visa atender todas as necessidades da população, atuando na prevenção, na cura, na reabilitação dos problemas de saúde e também sobre os determinantes de saúde."
+      },
+      {
+        topic: "Níveis de Atenção em Saúde",
+        question: "Qual nível de atenção representa a porta de entrada do sistema de saúde e tem como principal função prevenção de doenças, promoção da saúde, diagnóstico inicial e acompanhamento contínuo?",
+        options: [
+          "Nível Primário (Atenção Primária à Saúde - APS)",
+          "Nível Secundário (Média Complexidade)",
+          "Nível Terciário (Alta Complexidade)",
+          "Nível Quaternário (Reabilitação Intensiva)"
+        ],
+        correctIndex: 0,
+        explanation: "O Nível Primário, também chamado de Atenção Primária à Saúde (APS), é a porta de entrada do sistema e atua na prevenção, promoção, diagnóstico inicial e acompanhamento contínuo."
+      },
+      {
+        topic: "Níveis de Atenção em Saúde",
+        question: "Um paciente necessita de acompanhamento especializado, exames mais sofisticados ou procedimentos que não podem ser realizados na atenção primária. A qual nível de atenção ele deve ser encaminhado?",
+        options: [
+          "Nível Secundário (Média Complexidade)",
+          "Nível Primário (APS)",
+          "Nível Terciário (Alta Complexidade)",
+          "Apenas à Vigilância Sanitária"
+        ],
+        correctIndex: 0,
+        explanation: "O Nível Secundário corresponde aos serviços de média complexidade, atendendo pacientes que precisam de acompanhamento especializado, exames sofisticados ou procedimentos indisponíveis na APS."
+      },
+      {
+        topic: "Níveis de Atenção em Saúde",
+        question: "Grandes hospitais, centros de referência e instituições com infraestrutura avançada para casos graves, procedimentos invasivos e tratamentos altamente especializados pertencem ao:",
+        options: [
+          "Nível Terciário (Alta Complexidade)",
+          "Nível Secundário (Média Complexidade)",
+          "Nível Primário (Atenção Básica)",
+          "Sistema de Apoio Logístico"
+        ],
+        correctIndex: 0,
+        explanation: "O Nível Terciário é destinado aos atendimentos de alta complexidade, envolvendo casos graves, procedimentos invasivos e instituições com infraestrutura avançada."
+      },
+      {
+        topic: "Redes de Atenção à Saúde (RAS)",
+        question: "Como são definidas as Redes de Atenção à Saúde (RAS) no material de estudo?",
+        options: [
+          "Arranjos organizativos de ações e serviços de diferentes densidades tecnológicas integrados por sistemas de apoio técnico, logístico e de gestão para garantir a integralidade do cuidado",
+          "Conjunto isolado de hospitais de alta complexidade que atendem exclusivamente urgências cirúrgicas sem vínculo com a atenção básica",
+          "Programas privados de saúde suplementar voltados apenas à ginástica laboral nas empresas",
+          "Unidades móveis de vacinação que atuam sem integração com os sistemas de gestão do SUS"
+        ],
+        correctIndex: 0,
+        explanation: "As RAS são arranjos organizativos de ações e serviços de saúde, de diferentes densidades tecnológicas, integrados por apoio técnico, logístico e de gestão visando à integralidade."
+      },
+      {
+        topic: "Redes de Atenção à Saúde (RAS)",
+        question: "Quais são os três elementos principais que constituem as Redes de Atenção à Saúde (RAS)?",
+        options: [
+          "População, Estrutura operacional e Modelo de atenção à saúde",
+          "Hospitais terciários, Ambulatórios especializados e Farmácias populares",
+          "Prevenção primária, Prevenção secundária e Prevenção terciária",
+          "Universalidade, Equidade e Participação popular"
+        ],
+        correctIndex: 0,
+        explanation: "Conforme o PDF, as RAS são constituídas por três elementos principais: População, Estrutura operacional e Modelo de atenção à saúde."
+      },
+      {
+        topic: "Redes de Atenção à Saúde (RAS)",
+        question: "Em que se fundamenta a organização das Redes de Atenção à Saúde (RAS)?",
+        options: [
+          "Na compreensão da APS como primeiro nível de atenção resolutivo sobre os problemas mais comuns, a partir do qual se realiza e coordena o cuidado em todos os pontos",
+          "Na centralização do cuidado nos hospitais terciários como coordenadores únicos dos pacientes",
+          "Na eliminação dos serviços de média complexidade para reduzir custos financeiros",
+          "Na atuação fragmentada entre prevenção e reabilitação"
+        ],
+        correctIndex: 0,
+        explanation: "A RAS fundamenta-se na APS como primeiro nível de atenção resolutivo dos problemas mais comuns e coordenadora do cuidado em todos os pontos de atenção."
+      },
+      {
+        topic: "Educação em Saúde",
+        question: "Sobre o conceito de Educação em Saúde na Fisioterapia Preventiva, assinale a alternativa CORRETA:",
+        options: [
+          "É o processo de informar, dialogar e apoiar indivíduos e comunidades para evitar doenças, identificar riscos precocemente e adotar hábitos contínuos, promovendo autonomia e consciência crítica",
+          "Consiste apenas em repassar regras rígidas e prescrições médicas unilaterais sem diálogo com a comunidade",
+          "É uma técnica exclusiva de reabilitação hospitalar após cirurgias ortopédicas complexas",
+          "Tem como único objetivo substituir a necessidade de vacinação e saneamento básico"
+        ],
+        correctIndex: 0,
+        explanation: "Em vez de apenas repassar regras, a Educação em Saúde informa, dialoga e apoia indivíduos e comunidades, promovendo autonomia e consciência crítica sobre saúde."
+      },
+      {
+        topic: "Níveis de Prevenção",
+        question: "Qual nível de prevenção tem como objetivo impedir que a doença surja antes mesmo de ela começar, incluindo vacinação, saneamento básico, alimentação equilibrada e uso de preservativos?",
+        options: [
+          "Prevenção Primária",
+          "Prevenção Secundária",
+          "Prevenção Terciária",
+          "Atenção Terciária Hospitalar"
+        ],
+        correctIndex: 0,
+        explanation: "A Prevenção Primária impede que a doença surja antes de começar, abrangendo promoção da saúde e proteção específica (vacinação, saneamento, alimentação equilibrada, preservativos)."
+      },
+      {
+        topic: "Níveis de Prevenção",
+        question: "A realização de mamografia, exame preventivo e o controle inicial de condições crônicas para identificar e tratar doenças precocemente (antes de sintomas ou sequelas graves) são exemplos de:",
+        options: [
+          "Prevenção Secundária",
+          "Prevenção Primária",
+          "Prevenção Terciária",
+          "Reabilitação Pós-Alta"
+        ],
+        correctIndex: 0,
+        explanation: "A Prevenção Secundária envolve exames de rastreamento e diagnóstico precoce (mamografia, preventivo, controle inicial de crônicas) para tratar antes de sequelas graves."
+      },
+      {
+        topic: "Níveis de Prevenção",
+        question: "A atuação fisioterapêutica após um Acidente Vascular Cerebral (AVC) ou na reabilitação cardíaca, visando reduzir complicações, sequelas e incapacidades em quem já tem uma doença instalada, classifica-se como:",
+        options: [
+          "Prevenção Terciária",
+          "Prevenção Primária",
+          "Prevenção Secundária",
+          "Proteção Específica"
+        ],
+        correctIndex: 0,
+        explanation: "A Prevenção Terciária atua quando a doença já está instalada, focando em conter seu avanço e reabilitar (ex.: fisioterapia pós-AVC e reabilitação cardíaca) para reduzir incapacidades."
+      },
+      {
+        topic: "Áreas da Fisioterapia Preventiva",
+        question: "Na Fisioterapia em Gerontologia, quais são os eixos destacados no material de revisão?",
+        options: [
+          "Prevenção de quedas, educação em saúde, exercícios e funcionalidade, fatores de risco e níveis de prevenção",
+          "Ginástica laboral, LER/DORT, ergonomia industrial e perícia trabalhista",
+          "Desenvolvimento neuropsicomotor, triagem neonatal e puericultura escolar",
+          "Procedimentos invasivos de UTI e cirurgias cardiovasculares"
+        ],
+        correctIndex: 0,
+        explanation: "A Fisioterapia em Gerontologia abrange: Prevenção de Quedas, Educação em Saúde, Exercícios e Funcionalidade, Fatores de Risco e Níveis de Prevenção."
+      },
+      {
+        topic: "Áreas da Fisioterapia Preventiva",
+        question: "Ergonomia, análise de riscos no trabalho, prevenção de LER/DORT e ginástica laboral são temas centrais de qual área da Fisioterapia Preventiva?",
+        options: [
+          "Fisioterapia na Saúde do Trabalhador",
+          "Fisioterapia Pediátrica",
+          "Fisioterapia em Gerontologia",
+          "Atenção Terciária de Urgência"
+        ],
+        correctIndex: 0,
+        explanation: "A Fisioterapia na Saúde do Trabalhador engloba Ergonomia, Riscos no Trabalho, LER/DORT, Ginástica Laboral, Educação em Saúde e Níveis de Prevenção."
+      },
+      {
+        topic: "Áreas da Fisioterapia Preventiva",
+        question: "Qual área da Fisioterapia Preventiva trabalha diretamente com Desenvolvimento Neuropsicomotor, Intervenção Precoce, Sinais de Alerta, Educação em Saúde e Níveis de Prevenção?",
+        options: [
+          "Fisioterapia Pediátrica",
+          "Fisioterapia na Saúde do Trabalhador",
+          "Fisioterapia em Gerontologia",
+          "Gestão Logística das RAS"
+        ],
+        correctIndex: 0,
+        explanation: "A Fisioterapia Pediátrica foca em Desenvolvimento Neuropsicomotor, Intervenção Precoce, Níveis de Prevenção, Educação em Saúde e Sinais de Alerta."
+      }
+    ];
+
+    // =========================================================================
+    // 2. BANCO DE DADOS DOS FLASHCARDS (18 CARTÕES DO PDF)
+    // =========================================================================
+    const FLASHCARDS_DATA = [
+      {
+        id: 1,
+        category: "Marcos do SUS",
+        front: "VIII Conferência Nacional de Saúde (1986)",
+        back: "Aceitou o modelo com participação comunitária, regionalização, integração público-privado e APS como porta de entrada. Definiu saúde como direito, universalização do acesso e participação popular no planejamento, implantação e avaliação."
+      },
+      {
+        id: 2,
+        category: "Marcos do SUS",
+        front: "Constituição Federal de 1988 na Saúde",
+        back: "Unificou a saúde no Brasil: todos os serviços preventivos, curativos e de reabilitação passaram a ficar sob a responsabilidade do setor saúde."
+      },
+      {
+        id: 3,
+        category: "Marcos do SUS",
+        front: "Lei nº 8.080 (19/09/1990)",
+        back: "Regulamentou o SUS, dispondo sobre as condições para promoção, proteção e recuperação da saúde, bem como a organização e o funcionamento dos serviços correspondentes."
+      },
+      {
+        id: 4,
+        category: "Princípios do SUS",
+        front: "Princípio da Universalidade",
+        back: "Saúde é direito de todos e dever do Estado. Cada cidadão, independentemente de etnia, religião ou condição socioeconômica, tem direito de utilizar os serviços do SUS."
+      },
+      {
+        id: 5,
+        category: "Princípios do SUS",
+        front: "Princípio da Equidade",
+        back: "Baseado na justiça social: 'Dar mais a quem pode menos'. Como nem todos têm as mesmas condições de acesso, o Estado deve tratar cada pessoa conforme sua necessidade."
+      },
+      {
+        id: 6,
+        category: "Princípios do SUS",
+        front: "Princípio da Integralidade",
+        back: "Assistência que atende todas as necessidades da população, atuando na prevenção, na cura, na reabilitação dos problemas de saúde e sobre os determinantes de saúde."
+      },
+      {
+        id: 7,
+        category: "Níveis de Atenção",
+        front: "Nível Primário (Atenção Primária à Saúde - APS)",
+        back: "É a porta de entrada do sistema de saúde. Função principal: prevenção de doenças, promoção da saúde, diagnóstico inicial e acompanhamento contínuo dos pacientes."
+      },
+      {
+        id: 8,
+        category: "Níveis de Atenção",
+        front: "Nível Secundário de Atenção",
+        back: "Corresponde aos serviços de média complexidade. Atende pacientes que precisam de acompanhamento especializado, exames mais sofisticados ou procedimentos indisponíveis na APS."
+      },
+      {
+        id: 9,
+        category: "Níveis de Atenção",
+        front: "Nível Terciário de Atenção",
+        back: "Destinado à alta complexidade: casos graves, procedimentos invasivos e tratamentos altamente especializados em grandes hospitais e centros de referência."
+      },
+      {
+        id: 10,
+        category: "RAS",
+        front: "O que são as Redes de Atenção à Saúde (RAS)?",
+        back: "Arranjos organizativos de ações e serviços de saúde de diferentes densidades tecnológicas, integrados por sistemas de apoio técnico, logístico e de gestão para garantir a integralidade do cuidado."
+      },
+      {
+        id: 11,
+        category: "RAS",
+        front: "Objetivo e Fundamento das RAS",
+        back: "Objetivo: integração sistêmica, atenção contínua, integral, humanizada, com equidade, eficácia e eficiência econômica. Fundamento: APS como primeiro nível resolutivo e coordenadora do cuidado."
+      },
+      {
+        id: 12,
+        category: "RAS",
+        front: "3 Elementos Principais das RAS",
+        back: "1) População; 2) Estrutura operacional; 3) Modelo de atenção à saúde."
+      },
+      {
+        id: 13,
+        category: "Fisioterapia Preventiva",
+        front: "O que é Educação em Saúde?",
+        back: "Processo de informar, dialogar e apoiar indivíduos e comunidades para evitar doenças, identificar riscos precocemente e adotar hábitos contínuos. Promove autonomia e consciência crítica (não é apenas repassar regras)."
+      },
+      {
+        id: 14,
+        category: "Níveis de Prevenção",
+        front: "Prevenção Primária (Conceito e Exemplos)",
+        back: "Impede que a doença surja antes de começar (promoção da saúde e proteção específica). Exemplos: vacinação, saneamento básico, alimentação equilibrada e uso de preservativos."
+      },
+      {
+        id: 15,
+        category: "Níveis de Prevenção",
+        front: "Prevenção Secundária (Conceito e Exemplos)",
+        back: "Identifica e trata a doença precocemente, antes de sintomas ou sequelas graves. Exemplos: exames de rastreamento, diagnóstico precoce, mamografia, preventivo e controle inicial de crônicas."
+      },
+      {
+        id: 16,
+        category: "Níveis de Prevenção",
+        front: "Prevenção Terciária (Conceito e Exemplos)",
+        back: "Reduz complicações, sequelas e incapacidades em quem já tem doença instalada. Foca em conter o avanço e reabilitar. Exemplos: fisioterapia após AVC e reabilitação cardíaca."
+      },
+      {
+        id: 17,
+        category: "Áreas da Fisioterapia",
+        front: "Fisioterapia em Gerontologia (Tópicos-chave)",
+        back: "Prevenção de Quedas • Educação em Saúde • Exercícios e Funcionalidade • Fatores de Risco • Níveis de Prevenção."
+      },
+      {
+        id: 18,
+        category: "Áreas da Fisioterapia",
+        front: "Saúde do Trabalhador vs. Fisioterapia Pediátrica",
+        back: "Trabalhador: Ergonomia, Riscos no Trabalho, LER/DORT, Ginástica Laboral. Pediátrica: Desenvolvimento Neuropsicomotor, Intervenção Precoce, Sinais de Alerta (ambas incluem Educação em Saúde e Níveis de Prevenção)."
+      }
+    ];
+
+    // =========================================================================
+    // 3. DADOS DO GUIA RÁPIDO (ACORDEÕES)
+    // =========================================================================
+    const GUIA_SECTIONS = [
+      {
+        title: "1. Histórico e Marcos Legais do SUS (1986 – 1990)",
+        badge: "Slides 2 a 5",
+        items: [
+          "<strong>VIII Conferência Nacional de Saúde (1986):</strong> Aceitou o modelo organizado com participação comunitária, regionalização dos serviços, integração público-privado e Atenção Primária como porta de entrada.",
+          "<strong>Proposta Final da VIII CNS:</strong> Saúde como direito, universalização do acesso e garantia da participação popular no planejamento, implantação e avaliação do sistema.",
+          "<strong>Constituição Federal de 1988:</strong> Unificou a saúde; todos os serviços preventivos, curativos e de reabilitação passaram a ser responsabilidade do setor saúde.",
+          "<strong>Lei nº 8.080 (19 de setembro de 1990):</strong> Regulamentou o SUS, dispondo sobre promoção, proteção e recuperação da saúde, além da organização e funcionamento dos serviços."
+        ]
+      },
+      {
+        title: "2. Princípios Éticos do SUS",
+        badge: "Slides 6 a 10",
+        items: [
+          "<strong>Universalidade:</strong> Saúde é direito de todos e dever do Estado. Todo cidadão, sem distinção de etnia, religião ou condição socioeconômica, tem direito aos serviços do SUS.",
+          "<strong>Equidade:</strong> Justiça social — <em>'Dar mais a quem pode menos'</em>. O Estado deve prover condições para que cada pessoa seja tratada conforme sua necessidade.",
+          "<strong>Integralidade:</strong> Assistência voltada a todas as necessidades da população, atuando na prevenção, cura, reabilitação e sobre os determinantes de saúde."
+        ]
+      },
+      {
+        title: "3. Níveis de Atenção em Saúde",
+        badge: "Slides 11 a 13",
+        items: [
+          "<strong>Nível Primário (APS):</strong> Porta de entrada do sistema. Foco em prevenção de doenças, promoção da saúde, diagnóstico inicial e acompanhamento contínuo.",
+          "<strong>Nível Secundário:</strong> Média complexidade. Acompanhamento especializado, exames mais sofisticados e procedimentos que não podem ser feitos na APS.",
+          "<strong>Nível Terciário:</strong> Alta complexidade. Casos graves, procedimentos invasivos e tratamentos altamente especializados em grandes hospitais e centros de referência."
+        ]
+      },
+      {
+        title: "4. Redes de Atenção à Saúde (RAS)",
+        badge: "Slides 14 a 19",
+        items: [
+          "<strong>Conceito:</strong> Arranjos organizativos de ações e serviços de diferentes densidades tecnológicas, integrados por sistemas de apoio técnico, logístico e de gestão para garantir a integralidade do cuidado.",
+          "<strong>Objetivo:</strong> Integração sistêmica com atenção contínua, integral, de qualidade, responsável e humanizada, melhorando acesso, equidade, eficácia clínica/sanitária e eficiência econômica.",
+          "<strong>Fundamento:</strong> Compreensão da APS como primeiro nível resolutivo sobre os problemas mais comuns e coordenadora do cuidado em todos os pontos de atenção.",
+          "<strong>3 Elementos Principais:</strong> População, Estrutura operacional e Modelo de atenção à saúde."
+        ]
+      },
+      {
+        title: "5. Fisioterapia Preventiva e Educação em Saúde",
+        badge: "Slides 20 e 21",
+        items: [
+          "<strong>Educação em Saúde:</strong> Processo de informar, dialogar e apoiar indivíduos e comunidades para evitar doenças, identificar riscos precocemente e adotar hábitos contínuos.",
+          "<strong>Diferencial:</strong> Em vez de apenas repassar regras, promove autonomia e consciência crítica sobre saúde."
+        ]
+      },
+      {
+        title: "6. Níveis de Prevenção (Não confunda com Níveis de Atenção!)",
+        badge: "Slides 22 a 24",
+        items: [
+          "<strong>Prevenção Primária:</strong> Impede que a doença surja antes de começar (promoção da saúde e proteção específica). <em>Exemplos:</em> vacinação, saneamento básico, alimentação equilibrada e uso de preservativos.",
+          "<strong>Prevenção Secundária:</strong> Identifica e trata a doença precocemente, antes de sintomas ou sequelas graves (rastreamento e diagnóstico precoce). <em>Exemplos:</em> mamografia, exame preventivo e controle inicial de condições crônicas.",
+          "<strong>Prevenção Terciária:</strong> Reduz complicações, sequelas e incapacidades em quem já tem doença instalada (conter avanço e reabilitar). <em>Exemplos:</em> fisioterapia após AVC e reabilitação cardíaca."
+        ]
+      },
+      {
+        title: "7. Áreas da Fisioterapia Preventiva",
+        badge: "Slides 25 a 27",
+        items: [
+          "<strong>Fisioterapia em Gerontologia:</strong> Prevenção de quedas, educação em saúde, exercícios e funcionalidade, fatores de risco e níveis de prevenção.",
+          "<strong>Fisioterapia na Saúde do Trabalhador:</strong> Ergonomia, riscos no trabalho, LER/DORT, ginástica laboral, educação em saúde e níveis de prevenção.",
+          "<strong>Fisioterapia Pediátrica:</strong> Desenvolvimento neuropsicomotor, intervenção precoce, níveis de prevenção, educação em saúde e sinais de alerta."
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 4. DADOS DO DESAFIO RELÂMPAGO (ASSOCIAÇÃO)
+    // =========================================================================
+    const CHALLENGE_DATA = {
+      prevencao: {
+        categories: [
+          { id: "primaria", label: "Prevenção Primária", color: "emerald" },
+          { id: "secundaria", label: "Prevenção Secundária", color: "sky" },
+          { id: "terciaria", label: "Prevenção Terciária", color: "amber" }
+        ],
+        items: [
+          { text: "Vacinação e saneamento básico", answer: "primaria", detail: "Impede que a doença surja antes de começar (proteção específica)." },
+          { text: "Alimentação equilibrada e uso de preservativos", answer: "primaria", detail: "Ações de promoção da saúde e proteção específica antes do adoecimento." },
+          { text: "Exame de mamografia e exame preventivo", answer: "secundaria", detail: "Rastreamento e diagnóstico precoce antes de sintomas ou sequelas graves." },
+          { text: "Controle inicial de condições crônicas", answer: "secundaria", detail: "Identificação e tratamento precoce para evitar agravamento." },
+          { text: "Fisioterapia após um AVC", answer: "terciaria", detail: "Reabilitação em doença já instalada para reduzir sequelas e incapacidades." },
+          { text: "Reabilitação cardíaca", answer: "terciaria", detail: "Reduz complicações e contém o avanço em paciente com doença instalada." },
+          { text: "Exames de rastreamento em população assintomática", answer: "secundaria", detail: "Detecta a doença precocemente antes dos sintomas graves." },
+          { text: "Impedir que a doença surja antes de começar", answer: "primaria", detail: "Definição exata de Prevenção Primária no PDF." }
+        ]
+      },
+      areas: {
+        categories: [
+          { id: "geronto", label: "Gerontologia", color: "emerald" },
+          { id: "trabalhador", label: "Saúde do Trabalhador", color: "sky" },
+          { id: "pediatria", label: "Fisioterapia Pediátrica", color: "indigo" }
+        ],
+        items: [
+          { text: "Prevenção de quedas, exercícios e funcionalidade", answer: "geronto", detail: "Pilares específicos da Fisioterapia em Gerontologia." },
+          { text: "Ergonomia, riscos no trabalho e ginástica laboral", answer: "trabalhador", detail: "Atuação direta da Fisioterapia na Saúde do Trabalhador." },
+          { text: "Prevenção e manejo de LER/DORT", answer: "trabalhador", detail: "Lesões por Esforços Repetitivos / Distúrbios Osteomusculares Relacionados ao Trabalho." },
+          { text: "Desenvolvimento neuropsicomotor e sinais de alerta", answer: "pediatria", detail: "Foco essencial da Fisioterapia Pediátrica preventiva." },
+          { text: "Intervenção precoce na infância", answer: "pediatria", detail: "Eixo destacado na Fisioterapia Pediátrica." },
+          { text: "Avaliação de fatores de risco para quedas no idoso", answer: "geronto", detail: "Parte da abordagem preventiva em Gerontologia." }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // ESTADO GLOBAL DA APLICAÇÃO
+    // =========================================================================
+    let quizQuestions = [];
+    let currentQuizIdx = 0;
+    let quizScore = { correct: 0, wrong: 0 };
+    let quizAnswered = false;
+    let missedTopics = [];
+
+    let filteredFlashcards = [...FLASHCARDS_DATA];
+    let currentFcIdx = 0;
+    let isFcFlipped = false;
+    let masteredIds = new Set();
+    let activeFcFilter = "Todos";
+
+    let challengeMode = "prevencao";
+    let currentChallengeItem = null;
+    let challengeScore = 0;
+    let challengeStreak = 0;
+    let challengeLocked = false;
+
+    // Utilitário de embaralhamento (Fisher-Yates)
+    function shuffleArray(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // =========================================================================
+    // NAVEGAÇÃO ENTRE ABAS
+    // =========================================================================
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`view-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-emerald-600', 'text-white', 'shadow-sm', 'font-bold');
+        btn.classList.add('text-slate-600', 'hover:bg-slate-100', 'font-semibold');
+      });
+
+      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+      activeBtn.classList.remove('text-slate-600', 'hover:bg-slate-100', 'font-semibold');
+      activeBtn.classList.add('bg-emerald-600', 'text-white', 'shadow-sm', 'font-bold');
+    }
+
+    // =========================================================================
+    // LÓGICA DO QUIZ DE PROVA (COM BLOQUEIO IMEDIATO)
+    // =========================================================================
+    function initQuiz() {
+      // Embaralha as 20 questões e também embaralha a ordem das alternativas de cada questão
+      quizQuestions = shuffleArray(QUIZ_BANK).map(q => {
+        const mappedOptions = q.options.map((optText, idx) => ({
+          text: optText,
+          isCorrect: idx === q.correctIndex
+        }));
+        return {
+          ...q,
+          shuffledOptions: shuffleArray(mappedOptions)
+        };
+      });
+
+      currentQuizIdx = 0;
+      quizScore = { correct: 0, wrong: 0 };
+      quizAnswered = false;
+      missedTopics = [];
+
+      document.getElementById('quiz-total-num').textContent = quizQuestions.length;
+      document.getElementById('quiz-result-screen').classList.add('hidden');
+      document.getElementById('quiz-card-container').classList.remove('hidden');
+
+      updateQuizHeader();
+      renderQuizQuestion();
+    }
+
+    function resetQuiz() {
+      initQuiz();
+    }
+
+    function updateQuizHeader() {
+      document.getElementById('quiz-current-num').textContent = Math.min(currentQuizIdx + 1, quizQuestions.length);
+      document.getElementById('quiz-score-correct').textContent = quizScore.correct;
+      document.getElementById('quiz-score-wrong').textContent = quizScore.wrong;
+
+      const progressPct = ((currentQuizIdx) / quizQuestions.length) * 100;
+      document.getElementById('quiz-progress-bar').style.width = `${Math.max(progressPct, 5)}%`;
+    }
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      const q = quizQuestions[currentQuizIdx];
+
+      document.getElementById('quiz-topic-tag').textContent = q.topic;
+      document.getElementById('quiz-question-text').textContent = q.question;
+
+      const feedbackBox = document.getElementById('quiz-feedback-box');
+      feedbackBox.classList.add('hidden');
+
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextBtn.disabled = true;
+      document.getElementById('quiz-next-btn-text').textContent =
+        currentQuizIdx === quizQuestions.length - 1 ? "Ver Resultado Final" : "Próxima Questão";
+
+      const optionsContainer = document.getElementById('quiz-options-list');
+      optionsContainer.innerHTML = '';
+
+      const letters = ['A', 'B', 'C', 'D'];
+
+      q.shuffledOptions.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.dataset.index = idx;
+        btn.className =
+          'quiz-option-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-emerald-400 hover:bg-emerald-50/40 transition-all flex items-start gap-3.5 group';
+
+        btn.innerHTML = `
+          <span class="opt-letter w-8 h-8 rounded-xl bg-slate-100 group-hover:bg-emerald-100 text-slate-700 group-hover:text-emerald-800 font-extrabold text-xs flex items-center justify-center shrink-0 transition-colors">
+            ${letters[idx]}
+          </span>
+          <span class="text-sm sm:text-base font-medium text-slate-800 leading-snug pt-0.5">${opt.text}</span>
+        `;
+
+        btn.addEventListener('click', () => handleSelectOption(idx));
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function handleSelectOption(selectedIdx) {
+      // BLOQUEIO IMEDIATO: impede troca de resposta após o primeiro clique
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const q = quizQuestions[currentQuizIdx];
+      const chosenOption = q.shuffledOptions[selectedIdx];
+      const isRight = chosenOption.isCorrect;
+
+      if (isRight) {
+        quizScore.correct++;
+      } else {
+        quizScore.wrong++;
+        if (!missedTopics.includes(q.topic)) {
+          missedTopics.push(q.topic);
+        }
+      }
+
+      // Atualiza visual de todas as alternativas e bloqueia cliques
+      const allBtns = document.querySelectorAll('.quiz-option-btn');
+      allBtns.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove('hover:border-emerald-400', 'hover:bg-emerald-50/40');
+        btn.classList.add('cursor-default');
+
+        const opt = q.shuffledOptions[idx];
+        const letterSpan = btn.querySelector('.opt-letter');
+
+        if (opt.isCorrect) {
+          btn.classList.remove('border-slate-200', 'bg-white');
+          btn.classList.add('border-emerald-500', 'bg-emerald-50');
+          letterSpan.classList.remove('bg-slate-100', 'text-slate-700');
+          letterSpan.classList.add('bg-emerald-600', 'text-white');
+          letterSpan.textContent = '✓';
+        } else if (idx === selectedIdx && !opt.isCorrect) {
+          btn.classList.remove('border-slate-200', 'bg-white');
+          btn.classList.add('border-rose-500', 'bg-rose-50');
+          letterSpan.classList.remove('bg-slate-100', 'text-slate-700');
+          letterSpan.classList.add('bg-rose-600', 'text-white');
+          letterSpan.textContent = '✕';
+        } else {
+          btn.classList.add('opacity-60');
+        }
+      });
+
+      // Mostra explicação detalhada
+      const feedbackBox = document.getElementById('quiz-feedback-box');
+      const feedbackIcon = document.getElementById('quiz-feedback-icon');
+      const feedbackTitle = document.getElementById('quiz-feedback-title');
+      const feedbackExp = document.getElementById('quiz-feedback-explanation');
+
+      feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-950', 'bg-rose-50', 'border-rose-200', 'text-rose-950');
+
+      if (isRight) {
+        feedbackBox.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-950');
+        feedbackIcon.className = 'w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 font-bold text-base';
+        feedbackIcon.textContent = '✓';
+        feedbackTitle.textContent = 'Resposta Correta!';
+      } else {
+        feedbackBox.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-950');
+        feedbackIcon.className = 'w-8 h-8 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0 font-bold text-base';
+        feedbackIcon.textContent = '!';
+        feedbackTitle.textContent = 'Resposta Incorreta — Veja a justificativa:';
+      }
+
+      feedbackExp.textContent = q.explanation;
+
+      // Atualiza placar e libera botão próximo
+      document.getElementById('quiz-score-correct').textContent = quizScore.correct;
+      document.getElementById('quiz-score-wrong').textContent = quizScore.wrong;
+      document.getElementById('quiz-progress-bar').style.width = `${((currentQuizIdx + 1) / quizQuestions.length) * 100}%`;
+      document.getElementById('quiz-next-btn').disabled = false;
+    }
+
+    function nextQuestion() {
+      if (!quizAnswered) return;
+      currentQuizIdx++;
+
+      if (currentQuizIdx < quizQuestions.length) {
+        updateQuizHeader();
+        renderQuizQuestion();
+      } else {
+        showQuizResults();
+      }
+    }
+
+    function showQuizResults() {
+      document.getElementById('quiz-card-container').classList.add('hidden');
+      const resultScreen = document.getElementById('quiz-result-screen');
+      resultScreen.classList.remove('hidden');
+
+      const total = quizQuestions.length;
+      const pct = Math.round((quizScore.correct / total) * 100);
+
+      document.getElementById('quiz-final-percent').textContent = `${pct}%`;
+      document.getElementById('quiz-final-correct').textContent = quizScore.correct;
+      document.getElementById('quiz-final-wrong').textContent = quizScore.wrong;
+
+      const subtitle = document.getElementById('quiz-result-subtitle');
+      if (pct >= 85) {
+        subtitle.textContent = "Excelente desempenho! Você domina os conceitos do PDF de Fisioterapia Preventiva.";
+      } else if (pct >= 60) {
+        subtitle.textContent = "Bom resultado! Vale revisar rapidamente os tópicos sinalizados abaixo antes da prova.";
+      } else {
+        subtitle.textContent = "Hora de reforçar os estudos! Use os Flashcards e o Guia Rápido para fixar os conceitos.";
+      }
+
+      const missedBox = document.getElementById('quiz-missed-topics-box');
+      const missedList = document.getElementById('quiz-missed-list');
+      if (missedTopics.length > 0) {
+        missedBox.classList.remove('hidden');
+        missedList.innerHTML = missedTopics.map(t => `<li><strong>${t}</strong></li>`).join('');
+      } else {
+        missedBox.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // LÓGICA DOS FLASHCARDS 3D
+    // =========================================================================
+    function initFlashcards() {
+      const categories = ["Todos", ...new Set(FLASHCARDS_DATA.map(c => c.category))];
+      const filterBar = document.getElementById('fc-filter-bar');
+      filterBar.innerHTML = '';
+
+      categories.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.textContent = cat;
+        btn.className = `fc-filter-chip shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all border ${
+          cat === activeFcFilter
+            ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm'
+            : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'
+        }`;
+        btn.onclick = () => filterFlashcardsBy(cat);
+        filterBar.appendChild(btn);
+      });
+
+      document.getElementById('fc-total-count').textContent = FLASHCARDS_DATA.length;
+      renderFlashcard();
+    }
+
+    function filterFlashcardsBy(category) {
+      activeFcFilter = category;
+      filteredFlashcards = category === "Todos"
+        ? [...FLASHCARDS_DATA]
+        : FLASHCARDS_DATA.filter(c => c.category === category);
+
+      currentFcIdx = 0;
+      isFcFlipped = false;
+      initFlashcards();
+    }
+
+    function renderFlashcard() {
+      const card = filteredFlashcards[currentFcIdx];
+      const inner = document.getElementById('fc-inner');
+
+      isFcFlipped = false;
+      inner.classList.remove('rotate-y-180');
+
+      document.getElementById('fc-front-category').textContent = card.category;
+      document.getElementById('fc-front-text').textContent = card.front;
+      document.getElementById('fc-back-text').textContent = card.back;
+      document.getElementById('fc-counter-label').textContent = `Cartão ${currentFcIdx + 1} de ${filteredFlashcards.length}`;
+
+      const statusPill = document.getElementById('fc-status-pill');
+      if (masteredIds.has(card.id)) {
+        statusPill.textContent = "✓ Dominado";
+        statusPill.className = "px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold";
+      } else {
+        statusPill.textContent = "Para revisar";
+        statusPill.className = "px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold";
+      }
+
+      document.getElementById('fc-mastered-count').textContent = masteredIds.size;
+      const masteryPct = Math.round((masteredIds.size / FLASHCARDS_DATA.length) * 100);
+      document.getElementById('global-mastery-badge').textContent = `${masteryPct}% Dominado`;
+    }
+
+    function flipFlashcard() {
+      isFcFlipped = !isFcFlipped;
+      const inner = document.getElementById('fc-inner');
+      inner.classList.toggle('rotate-y-180', isFcFlipped);
+    }
+
+    function nextFlashcard() {
+      currentFcIdx = (currentFcIdx + 1) % filteredFlashcards.length;
+      renderFlashcard();
+    }
+
+    function prevFlashcard() {
+      currentFcIdx = (currentFcIdx - 1 + filteredFlashcards.length) % filteredFlashcards.length;
+      renderFlashcard();
+    }
+
+    function shuffleFlashcards() {
+      filteredFlashcards = shuffleArray(filteredFlashcards);
+      currentFcIdx = 0;
+      renderFlashcard();
+    }
+
+    function markFlashcard(isMastered) {
+      const card = filteredFlashcards[currentFcIdx];
+      if (isMastered) {
+        masteredIds.add(card.id);
+      } else {
+        masteredIds.delete(card.id);
+      }
+      renderFlashcard();
+      setTimeout(() => {
+        nextFlashcard();
+      }, 220);
+    }
+
+    // =========================================================================
+    // LÓGICA DO GUIA RÁPIDO (ACORDEÃO)
+    // =========================================================================
+    function initGuiaRapido() {
+      const container = document.getElementById('guia-accordion-list');
+      container.innerHTML = '';
+
+      GUIA_SECTIONS.forEach((sec, idx) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden';
+
+        const isFirst = idx === 0;
+
+        wrapper.innerHTML = `
+          <button type="button" onclick="toggleAccordion(${idx})"
+            class="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-3 hover:bg-slate-50 transition-colors">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:gap-3">
+              <span class="w-fit text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-lg">
+                ${sec.badge}
+              </span>
+              <h3 class="text-sm sm:text-base font-extrabold text-slate-900">${sec.title}</h3>
+            </div>
+            <svg id="acc-icon-${idx}" class="w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200 ${isFirst ? 'rotate-180' : ''}"
+              fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </button>
+          <div id="acc-body-${idx}" class="${isFirst ? '' : 'hidden'} px-4 sm:px-5 pb-5 pt-1 border-t border-slate-100 bg-slate-50/50">
+            <ul class="space-y-2.5 mt-2">
+              ${sec.items.map(item => `
+                <li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2 shrink-0"></span>
+                  <span>${item}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        `;
+        container.appendChild(wrapper);
+      });
+    }
+
+    function toggleAccordion(idx) {
+      const body = document.getElementById(`acc-body-${idx}`);
+      const icon = document.getElementById(`acc-icon-${idx}`);
+      const isHidden = body.classList.contains('hidden');
+
+      body.classList.toggle('hidden', !isHidden);
+      icon.classList.toggle('rotate-180', isHidden);
+    }
+
+    function toggleAllAccordions(expand) {
+      GUIA_SECTIONS.forEach((_, idx) => {
+        const body = document.getElementById(`acc-body-${idx}`);
+        const icon = document.getElementById(`acc-icon-${idx}`);
+        body.classList.toggle('hidden', !expand);
+        icon.classList.toggle('rotate-180', expand);
+      });
+    }
+
+    // =========================================================================
+    // LÓGICA DO DESAFIO RELÂMPAGO (ASSOCIAÇÃO)
+    // =========================================================================
+    function setChallengeMode(mode) {
+      challengeMode = mode;
+
+      const btnPrev = document.getElementById('mode-btn-prevencao');
+      const btnAreas = document.getElementById('mode-btn-areas');
+
+      if (mode === 'prevencao') {
+        btnPrev.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-emerald-700 shadow-sm";
+        btnAreas.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900";
+      } else {
+        btnAreas.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all bg-white text-sky-700 shadow-sm";
+        btnPrev.className = "py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all text-slate-600 hover:text-slate-900";
+      }
+
+      loadNextChallenge();
+    }
+
+    function loadNextChallenge() {
+      challengeLocked = false;
+      const modeObj = CHALLENGE_DATA[challengeMode];
+      const pool = modeObj.items;
+
+      // Evita repetir o mesmo item imediatamente
+      let nextItem;
+      do {
+        nextItem = pool[Math.floor(Math.random() * pool.length)];
+      } while (currentChallengeItem && nextItem.text === currentChallengeItem.text && pool.length > 1);
+
+      currentChallengeItem = nextItem;
+      document.getElementById('challenge-prompt').textContent = currentChallengeItem.text;
+      document.getElementById('challenge-feedback').classList.add('hidden');
+
+      const grid = document.getElementById('challenge-buttons-grid');
+      grid.innerHTML = '';
+
+      modeObj.categories.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className =
+          'p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-emerald-500 hover:bg-emerald-50 active:scale-95 transition-all font-extrabold text-sm text-slate-800 shadow-sm';
+        btn.textContent = cat.label;
+        btn.onclick = () => checkChallengeAnswer(cat.id, btn);
+        grid.appendChild(btn);
+      });
+    }
+
+    function checkChallengeAnswer(selectedCatId, clickedBtn) {
+      if (challengeLocked) return;
+      challengeLocked = true;
+
+      const isCorrect = selectedCatId === currentChallengeItem.answer;
+      const fb = document.getElementById('challenge-feedback');
+      fb.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-200', 'text-emerald-900', 'bg-rose-50', 'border-rose-200', 'text-rose-900');
+
+      if (isCorrect) {
+        challengeScore += 10;
+        challengeStreak++;
+        clickedBtn.classList.remove('border-slate-200', 'bg-white');
+        clickedBtn.classList.add('border-emerald-500', 'bg-emerald-600', 'text-white');
+
+        fb.classList.add('bg-emerald-50', 'border-emerald-200', 'text-emerald-900');
+        fb.innerHTML = `<strong>✅ Perfeito!</strong> ${currentChallengeItem.detail}`;
+      } else {
+        challengeStreak = 0;
+        clickedBtn.classList.remove('border-slate-200', 'bg-white');
+        clickedBtn.classList.add('border-rose-500', 'bg-rose-600', 'text-white');
+
+        const correctCat = CHALLENGE_DATA[challengeMode].categories.find(c => c.id === currentChallengeItem.answer);
+        fb.classList.add('bg-rose-50', 'border-rose-200', 'text-rose-900');
+        fb.innerHTML = `<strong>❌ O correto é ${correctCat.label}.</strong> ${currentChallengeItem.detail}`;
+      }
+
+      document.getElementById('challenge-score').textContent = challengeScore;
+      document.getElementById('challenge-streak').textContent = `${challengeStreak} 🔥`;
+
+      setTimeout(() => {
+        loadNextChallenge();
+      }, 1500);
+    }
+
+    // =========================================================================
+    // INICIALIZAÇÃO NO CARREGAMENTO DA PÁGINA
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      initQuiz();
+      initFlashcards();
+      initGuiaRapido();
+      loadNextChallenge();
+    });
+  </script>
+</body>
+</html>
+```
